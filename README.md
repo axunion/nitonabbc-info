@@ -27,11 +27,7 @@ pnpm install        # lefthook の pre-commit フック（Biome 自動修正 + a
 
 バックエンドと連携するページを開発する場合は、プロジェクトルートに `.env` を作成して[環境変数](#環境変数)を設定してください。
 
-```bash
-pnpm run dev        # localhost:4321 で開発サーバー起動
-```
-
-開発サーバー起動中は `http://localhost:4321/` に全ページのリンク一覧が表示されます（本番には含まれません）。
+`pnpm run dev` で開発サーバーを起動すると、`http://localhost:4321/` に全ページのリンク一覧が表示されます（本番には含まれません）。
 
 ## コマンド
 
@@ -39,7 +35,7 @@ pnpm run dev        # localhost:4321 で開発サーバー起動
 pnpm run dev        # 開発サーバー起動（localhost:4321）
 pnpm run build      # 本番ビルド
 pnpm run preview    # ビルド結果のプレビュー
-pnpm run check      # Biome リント + 型チェック
+pnpm run check      # Biome リント・整形チェック + 型チェック
 pnpm run fix        # Biome で自動修正
 pnpm run astro      # Astro CLI への直接呼び出し
 ```
@@ -57,6 +53,7 @@ src/
 │       ├── _assets/       # 画像・PDF など（このイベント専用）
 │       ├── _components/   # イベント固有コンポーネント
 │       ├── _config/       # エンドポイントなどイベント固有設定
+│       ├── _layouts/      # 複数ページのイベント用レイアウト
 │       ├── _scripts/      # イベント固有スクリプト
 │       ├── _styles/       # variables.css（テーマ変数の上書き）
 │       ├── _types/        # イベント固有の型定義
@@ -71,12 +68,10 @@ src/
 このプロジェクトの中心となる設計方針は **「イベントページ同士が互いに影響しない」** ことです。
 
 - **イベントごとに完結する**: そのイベントで使うコンポーネント・アセット・設定・スクリプト・型・スタイルはすべて `src/pages/{year}/{month}/` 配下に閉じ込める
-- **共有はレイアウトとパレットのみ**: `Layout.astro`, `palette.css`, `global.css` だけが全イベント共通の基盤。これらへの変更は全イベントに波及するため慎重に行う
-- **`src/components/` は最小限**: イベント間で確実に分岐しない薄いラッパーに限る（現状 `MapFrame` のみ）。新たな昇格はせず、必要なコンポーネントはイベントごとに作成する
+- **共通の基盤は最小限**: 全イベントで共有するのは `Layout.astro`, `palette.css`, `global.css` と、次の `src/components/` だけ。これらへの変更は全イベントに波及するため慎重に行う
+- **`src/components/` は増やさない**: イベント間で確実に分岐しない薄いラッパーに限る（現状 `MapFrame` のみ）。必要なコンポーネントはイベントごとに作成する
 - **スクリプトはイベント設定に依存しない**: エンドポイント URL などイベント固有の値は、各イベントの `_config/` から引数として渡す
 - **配色は `_styles/variables.css` の上書きで**: デフォルトのテーマ変数（`--brand`, `--surface` など）と異なる値のみを上書きする。新たなテーマ変数は追加しない
-
-この方針により、新しいイベントを追加・修正しても過去イベントのページに影響しません。
 
 CSS / アクセシビリティ規約は `.claude/rules/` を参照してください。
 
@@ -89,7 +84,7 @@ CSS / アクセシビリティ規約は `.claude/rules/` を参照してくだ�
 | `PUBLIC_MEDIA_PATH` | はい | メディアファイル配信ベース URL | `https://media.example.com/` |
 | `PUBLIC_MEDIA_API` | はい | メディア API ベース URL | `https://api.example.com/media/` |
 
-- いずれも有効な URL である必要があります。`_config/endpoints.ts` のロード時にバリデーションされ、不正値ならビルドが失敗します
+- いずれも有効な URL である必要があります。検証はブラウザで `_config/endpoints.ts` が読み込まれたときに行われるため、未設定や不正な値でもビルドは成功し、公開後にアルバムが動作しなくなります
 - バックエンド連携のないイベントだけを扱う場合は未設定でも構いません
 - **本番デプロイ時**: Cloudflare Pages のプロジェクト設定（Settings → Environment variables）に同名で登録してください
 
@@ -103,5 +98,3 @@ Claude Code の `/create-event` スキルを使用して対話的に作成しま
 
 - ビルドコマンド: `pnpm run build`
 - 出力ディレクトリ: `dist/`
-- Node バージョン: リポジトリ直下の `.node-version` を Cloudflare Pages が参照します
-- 環境変数は Cloudflare Pages のプロジェクト設定に登録してください（上記「環境変数」参照）

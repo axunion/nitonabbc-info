@@ -9,23 +9,14 @@
     "includes": ["**", "!**/*.min.*"]
   },
   "formatter": {
-    "enabled": true,
     "indentStyle": "space"
   },
   "linter": {
-    "enabled": true,
     "rules": {
       "preset": "recommended"
     }
   },
   "css": {
-    "formatter": {
-      "enabled": true,
-      "indentStyle": "space"
-    },
-    "linter": {
-      "enabled": true
-    },
     "parser": {
       "cssModules": true
     }
@@ -38,14 +29,6 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "double"
-    }
-  },
-  "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
     }
   },
   "overrides": [
