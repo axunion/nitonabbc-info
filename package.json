@@ -5,12 +5,12 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^24",
+      "version": "^26",
       "onFail": "download"
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "^11",
+      "version": "^12",
       "onFail": "download"
     }
   },
@@ -24,13 +24,14 @@
     "fix": "biome check --write ."
   },
   "dependencies": {
-    "astro": "^7.3.1"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
-    "@biomejs/biome": "2.5.11",
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.10",
     "@iconify-json/mdi": "^1.2.3",
+    "@types/node": "^26.6.11",
     "astro-icon": "^1.2.0",
-    "lefthook": "^2.1.12"
+    "lefthook": "^2.3.2"
   }
 }

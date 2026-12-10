@@ -16,8 +16,8 @@ Astroフレームワークを用いた静的イベント情報サイトです。
 
 ## 動作要件
 
-- Node.js 24 系（`.node-version` で指定。Cloudflare Pages のビルドもこのファイルを参照します）
-- pnpm 11.25.0（`package.json` の `devEngines` により、バージョン不一致時は自動ダウンロードされます）
+- Node.js 26 系（`.node-version` で指定。Cloudflare Pages のビルドもこのファイルを参照します）
+- pnpm 12 系（`package.json` の `devEngines` により、バージョン不一致時は自動ダウンロードされます）
 
 ## セットアップ
 
