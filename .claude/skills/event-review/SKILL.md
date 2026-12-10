@@ -1,27 +1,14 @@
 ---
 name: event-review
-description: Run a comprehensive pre-deploy review before merging an event branch to main. Invokes a11y-reviewer and css-reviewer agents, then runs a build check. Use before pushing to main, which auto-deploys to Cloudflare Pages. Invoke whenever the user asks to "review this branch", "check before merging", "is this ready to deploy", or wants to confirm changes are clean before pushing.
+description: Review the current branch before it is merged or pushed to main, which auto-deploys to production. Use when asked to review the branch, check before merging, or confirm it is ready to deploy.
 ---
 
 # Pre-deploy Event Review
 
-Run a complete review pipeline before pushing to main (which auto-deploys to Cloudflare Pages).
+1. Collect every change relative to `origin/main`: commits, uncommitted edits, and untracked files.
+2. Review the changed `.astro` and `.css` files against `.claude/rules/css.md` and `.claude/rules/a11y.md`. Read the rules and the files in full; compute contrast ratios from the palette values instead of estimating them.
+3. Flag any change that can alter a past event: edits under another event's directory, or to `src/layouts/`, `src/styles/`, `src/components/`, `astro.config.mjs`, or dependencies. For the shared ones, compare the build output of past events before and after.
+4. Flag leftover placeholder content, and dates or weekdays that contradict each other.
+5. Run `pnpm run check` and `pnpm run build`. Both are needed, because the build does not type-check.
 
-## Steps
-
-1. **Identify changed files** — run `git diff --name-only main` to find modified/added `.astro` and `.css` files in the current branch
-2. **Accessibility review** — invoke the `a11y-reviewer` agent on the changed Astro files
-3. **CSS convention review** — invoke the `css-reviewer` agent on the changed CSS and Astro files
-4. **Check** — run `pnpm run check` (Biome lint + `astro check` type checking)
-5. **Build check** — run `pnpm run build` to catch build failures (the build alone does not type-check)
-
-## Report Format
-
-Summarize results in three sections:
-
-- **A11y**: pass / issues found (with file:line references)
-- **CSS**: pass / violations found (with file:line references)
-- **Check & Build**: pass / errors (with full error output)
-
-If all pass: confirm the branch is ready to merge to main.
-If any fail: list all issues grouped by category and suggest fixes before merging.
+Report the findings with `file:line`, separating what must be fixed before merging from suggestions, and finish with a clear verdict on whether the branch is ready. Don't apply fixes unless asked.
